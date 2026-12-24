@@ -28,7 +28,7 @@
 #define ACSSR_ID_HOLDING_ADDR      0x0002
 
 class M5_ACSSR {
-   private:
+private:
     uint8_t _addr;
     TwoWire *_wire;
     uint8_t _sda;
@@ -36,9 +36,8 @@ class M5_ACSSR {
     bool writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length);
     bool readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length);
 
-   public:
-    bool begin(TwoWire *wire = &Wire, uint8_t sda = SDA, uint8_t scl = SCL,
-               uint8_t addr = ACSSR_DEFAULT_ADDR);
+public:
+    bool begin(TwoWire *wire = &Wire, uint8_t sda = SDA, uint8_t scl = SCL, uint8_t addr = ACSSR_DEFAULT_ADDR);
     bool setDeviceAddr(uint8_t addr);
     bool setLEDColor(uint32_t color);
     uint8_t getVersion();

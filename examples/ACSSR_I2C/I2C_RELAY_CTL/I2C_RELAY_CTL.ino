@@ -17,7 +17,8 @@
 
 M5_ACSSR SSR;
 
-void setup() {
+void setup()
+{
     Serial.begin(115200);
     while (!SSR.begin(&Wire, 26, 32, ACSSR_DEFAULT_ADDR)) {
         Serial.println("ACSSR I2C INIT ERROR");
@@ -27,7 +28,8 @@ void setup() {
     Serial.println(SSR.getVersion(), HEX);
 }
 
-void loop() {
+void loop()
+{
     SSR.on();
     Serial.print("ACSSR STATUS: ");
     Serial.println(SSR.status());

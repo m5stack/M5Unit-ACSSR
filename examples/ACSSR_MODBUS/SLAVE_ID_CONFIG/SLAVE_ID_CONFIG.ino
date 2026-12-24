@@ -27,7 +27,8 @@ RS485Class RS485(Serial2, 32, 26, -1, -1);
 
 uint8_t slave_id = 0;
 
-bool scan_addr() {
+bool scan_addr()
+{
     // scan addr
     Serial.printf("Scan Slave ID: \r\n");
     for (uint8_t id = 1; id < 247; id++) {
@@ -48,14 +49,14 @@ bool scan_addr() {
     return false;
 }
 
-void setup() {
+void setup()
+{
     Serial.begin(115200);
     delay(2000);
     ModbusRTUClient.begin(115200, SERIAL_8N1);
 
     ModbusRTUClient.setTimeout(50);
-    while (!scan_addr())
-        ;
+    while (!scan_addr());
     Serial.println("Click Btn to Change Slave ID");
     if (ModbusRTUClient.holdingRegisterWrite(slave_id, ACSSR_ID_HOLDING_ADDR, NEW_SLAVE_ID)) {
         Serial.printf("Change Slave ID to: 0x%02X\r\n", NEW_SLAVE_ID);
@@ -65,7 +66,8 @@ void setup() {
     };
 }
 
-void loop() {
+void loop()
+{
     scan_addr();
     delay(1000);
 }

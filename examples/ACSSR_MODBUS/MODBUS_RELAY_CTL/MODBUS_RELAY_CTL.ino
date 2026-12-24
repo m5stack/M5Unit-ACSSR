@@ -9,9 +9,9 @@
  * @brief MODBUS Relay Control Example
  * @version 0.1
  * @date 2024-09-06
- * 
- * 
- * @Dependent Library: 
+ *
+ *
+ * @Dependent Library:
  * ArduinoModbus: https://github.com/m5stack/ArduinoModbus
  * Arduino485: https://github.com/m5stack/ArduinoRS485
  */
@@ -24,14 +24,16 @@ RS485Class RS485(Serial2, 32, 26, -1, -1);
 
 uint8_t slave_id = 0;
 
-void setup() {
+void setup()
+{
     Serial.begin(115200);
     delay(2000);
     ModbusRTUClient.begin(115200, SERIAL_8N1);
     slave_id = ACSSR_DEFAULT_SLAVE_ID;
 }
 
-void loop() {
+void loop()
+{
     // ACSSR CTL ON
     ModbusRTUClient.coilWrite(slave_id, ACSSR_RELAY_COIL_ADDR, 0xff);
     delay(600);

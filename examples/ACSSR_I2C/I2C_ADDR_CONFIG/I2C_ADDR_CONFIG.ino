@@ -19,7 +19,8 @@ uint8_t i2c_addr = ACSSR_DEFAULT_ADDR;
 
 M5_ACSSR SSR;
 
-void scan_addr() {
+void scan_addr()
+{
     // scan addr
     Serial.printf("Scan I2C Addr: \r\n");
     for (uint8_t addr = 1; addr < 127; addr++) {
@@ -34,7 +35,8 @@ void scan_addr() {
     }
 }
 
-void setup() {
+void setup()
+{
     Serial.begin(115200);
     Wire.begin(26, 32);
     while (!SSR.begin(&Wire, 26, 32, i2c_addr)) {
@@ -51,7 +53,8 @@ void setup() {
     };
 }
 
-void loop() {
+void loop()
+{
     scan_addr();
     delay(1000);
 }
